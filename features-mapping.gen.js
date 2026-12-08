@@ -274,6 +274,9 @@ window.__featuresMapping = {
     "shadow-dom",
     "declarative-shadow-dom"
   ],
+  "binary-base64-hex-conversion": [
+    "uint8array-base64-hex"
+  ],
   "calculate-event-differentials": [
     "temporal",
     "intl-duration-format"
@@ -417,7 +420,8 @@ window.__featuresMapping = {
     "template-for",
     "html-setters",
     "html-streaming-setters",
-    "html-processing-instructions"
+    "html-processing-instructions",
+    "sanitizer"
   ],
   "resolution-optimized-pseudo-elements": [
     "image-set"
@@ -699,12 +703,6 @@ window.__featuresMapping = {
   ],
   "interest-triggered-action-previews": [
     "interest-invokers"
-  ],
-  "interest-triggered-tooltips": [
-    "interest-invokers",
-    "popover",
-    "popover-hint",
-    "anchor-positioning"
   ],
   "light-dismiss-a-dialog": [
     "dialog-closedby"
@@ -1037,6 +1035,12 @@ window.__featuresMapping = {
     "logical-properties",
     "focusgroup"
   ],
+  "tooltip": [
+    "interest-invokers",
+    "popover",
+    "popover-hint",
+    "anchor-positioning"
+  ],
   "content-first-noise-reduction": [
     "popover",
     "details",
@@ -1152,7 +1156,9 @@ window.__featuresMapping = {
     "border-shape",
     "corner-shape",
     "border-radius",
-    "shapes-polygon-round"
+    "shapes-polygon-round",
+    "clip-path",
+    "shape-function"
   ],
   "equal-width-text-lines": [
     "text-fit",
