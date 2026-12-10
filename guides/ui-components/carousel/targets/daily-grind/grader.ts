@@ -712,7 +712,10 @@ test.describe("Daily Grind Carousel Grader", () => {
           if (!otherBox) continue;
           const otherCenterX = otherBox.x + otherBox.width / 2;
           const otherCenterY = otherBox.y + otherBox.height / 2;
-          const dist = Math.hypot(markerCenterX - otherCenterX, markerCenterY - otherCenterY);
+          const dist = Math.hypot(
+            markerCenterX - otherCenterX,
+            markerCenterY - otherCenterY,
+          );
           if (dist < 24) {
             overlaps = true;
             break;
@@ -730,13 +733,17 @@ test.describe("Daily Grind Carousel Grader", () => {
       // Full contrast ratio testing requires pixel analysis; here we ensure elements
       // have explicit colors that meet 3:1 minimum.
       const hasContrast = await page.evaluate(() => {
-        const buttons = document.querySelectorAll('button');
+        const buttons = document.querySelectorAll("button");
         for (const btn of buttons) {
           const cs = window.getComputedStyle(btn);
           const bgColor = cs.backgroundColor;
           const color = cs.color;
           // Skip transparent/inherit
-          if (bgColor === "transparent" || bgColor === "rgba(0, 0, 0, 0)" || color === "inherit") {
+          if (
+            bgColor === "transparent" ||
+            bgColor === "rgba(0, 0, 0, 0)" ||
+            color === "inherit"
+          ) {
             // These might be inherited from parent; cannot verify here
             continue;
           }

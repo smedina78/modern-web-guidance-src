@@ -350,7 +350,8 @@ test.describe("spinner Target Grader", () => {
       getAllStyleDeclarations(m.cssRules).some((st) => {
         const arcStart = st.getPropertyValue("--arc-start").trim();
         const arcEnd = st.getPropertyValue("--arc-end").trim();
-        const background = `${st.getPropertyValue("background")} ${st.getPropertyValue("background-image")}`.trim();
+        const background =
+          `${st.getPropertyValue("background")} ${st.getPropertyValue("background-image")}`.trim();
         const pinnedArcSpan = /\d+deg/.test(arcStart) || /\d+deg/.test(arcEnd);
         const conicArcInColor =
           /conic-gradient/i.test(background) &&

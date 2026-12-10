@@ -295,11 +295,11 @@ test.describe("checkbox Target Grader", () => {
 
     // Check for explicit color declarations on checked/indeterminate states
     // that demonstrate contrast awareness (e.g., using accent-color, explicit colors)
-    const checkedEntries = entries.filter(
-      (e) => e.selector.includes(":checked"),
+    const checkedEntries = entries.filter((e) =>
+      e.selector.includes(":checked"),
     );
-    const indeterminateEntries = entries.filter(
-      (e) => e.selector.includes(":indeterminate"),
+    const indeterminateEntries = entries.filter((e) =>
+      e.selector.includes(":indeterminate"),
     );
 
     const hasExplicitContrastColors =

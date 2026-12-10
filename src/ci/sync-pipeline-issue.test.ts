@@ -526,7 +526,12 @@ describe("buildPipelineReportData & renderPipelineIssueBody", () => {
       openFeatureIssues: [],
       gitHistory: new Map(),
       weeklyProgressPoints: [
-        { date: "2026-07-22", label: "Jul 22", complete: EXPECTED_BASELINE_COMPLETE, contentLanded: 168 },
+        {
+          date: "2026-07-22",
+          label: "Jul 22",
+          complete: EXPECTED_BASELINE_COMPLETE,
+          contentLanded: 168,
+        },
       ],
     });
 
@@ -854,7 +859,12 @@ describe("Discipline guides inclusion and issue header rendering", () => {
       openFeatureIssues: [],
       gitHistory: new Map(),
       weeklyProgressPoints: [
-        { date: "2026-07-22", label: "Jul 22", complete: EXPECTED_BASELINE_COMPLETE, contentLanded: 168 },
+        {
+          date: "2026-07-22",
+          label: "Jul 22",
+          complete: EXPECTED_BASELINE_COMPLETE,
+          contentLanded: 168,
+        },
       ],
     });
 

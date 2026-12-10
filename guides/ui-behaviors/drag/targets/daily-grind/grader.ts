@@ -844,7 +844,7 @@ test.describe("drag Target Grader", () => {
       const found = await locatePanelAndHandle(page);
       expect(found).toBe(true);
 
-      const liveRegions = await page.locator('[aria-live]').all();
+      const liveRegions = await page.locator("[aria-live]").all();
       expect(liveRegions.length).toBeGreaterThan(0);
 
       for (const region of liveRegions) {
@@ -867,8 +867,10 @@ test.describe("drag Target Grader", () => {
         // Visually hidden pattern: position: absolute with width/height 1px or clipped
         const isVisuallyHidden =
           style.position === "absolute" &&
-          (parseFloat(style.width) <= 1 || parseFloat(style.height) <= 1 ||
-           style.clip?.includes("rect") || style.clipPath?.includes("inset"));
+          (parseFloat(style.width) <= 1 ||
+            parseFloat(style.height) <= 1 ||
+            style.clip?.includes("rect") ||
+            style.clipPath?.includes("inset"));
         expect(isVisuallyHidden).toBe(true);
       }
     });
