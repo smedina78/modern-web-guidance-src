@@ -6,7 +6,7 @@ import fs from "fs";
 import { spawn, execSync } from "child_process";
 import omelette from "omelette";
 import { cRed, cCyan, cBold, cDim } from "../src/core/colors.ts";
-import { resolveSuiteConfig } from "../src/harness/config.ts";
+import { resolveSuiteConfig } from '../src/harness/config.ts';
 import {
   rootDir,
   guidesDir,

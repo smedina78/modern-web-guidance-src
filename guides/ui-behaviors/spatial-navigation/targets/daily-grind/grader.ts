@@ -55,6 +55,21 @@ test.describe("Spatial Navigation Target Grader", () => {
       expect(tabStopsCount).toBe(1);
     });
 
+    test("Spatial navigation container has an appropriate composite widget role and expected child roles", async ({
+      page,
+    }) => {
+      const roles = await page.evaluate(() => {
+        const container = document.querySelector(".grid");
+        if (!container) return { containerRole: null, childRoles: [] };
+        const containerRole = container.getAttribute("role");
+        const children = Array.from(container.querySelectorAll("[role]"));
+        const childRoles = children.map((c) => c.getAttribute("role"));
+        return { containerRole, childRoles };
+      });
+      expect(roles.containerRole).toBeTruthy();
+      expect(roles.childRoles.length).toBeGreaterThan(0);
+    });
+
     test("Pressing Right Arrow moves focus to the visually closest focusable element to the right", async ({
       page,
     }) => {

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scroll to Top Button - Demo</title>
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root {
+      --color-brand: #0066cc;
+      --color-brand-hover: #0055aa;
+      --color-focus: #ffcc00;
+      --color-bg: #fafafa;
+      --color-text: #1a1a1a;
+      --color-border: #e0e0e0;
+      --color-muted: #666;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-brand: #4da6ff;
+        --color-brand-hover: #6db3ff;
+        --color-focus: #ffcc00;
+        --color-bg: #1a1a1a;
+        --color-text: #f0f0f0;
+        --color-border: #333;
+        --color-muted: #999;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: light dark;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      min-height: 300vh;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--color-muted);
+      margin-bottom: 2rem;
+    }
+
+    .section {
+      margin: 3rem 0;
+      padding: 1.5rem;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      background: var(--color-bg);
+    }
+
+    .section h2 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .section p {
+      margin-bottom: 1rem;
+    }
+
+    code {
+      background: var(--color-border);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.9em;
+    }
+
+    pre {
+      background: #1a1a1a;
+      color: #e0e0e0;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .scroll-to-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1000;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background-color: var(--color-brand, #0066cc);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .scroll-to-top:hover {
+      background-color: var(--color-brand-hover, #0055aa);
+      transform: translateY(-2px);
+    }
+
+    .scroll-to-top:focus-visible {
+      outline: 3px solid var(--color-focus, #ffcc00);
+      outline-offset: 2px;
+    }
+
+    .scroll-to-top[hidden] {
+      display: none;
+    }
+
+    .scroll-to-top svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-to-top {
+        transition: none;
+      }
+    }
+
+    .card {
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      background: var(--color-bg);
+    }
+
+    .card h3 {
+      margin-bottom: 1rem;
+    }
+
+    .label {
+      display: inline-block;
+      background: var(--color-border);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      margin-bottom: 1rem;
+    }
+
+    .note {
+      padding: 1rem;
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .note {
+        background: #332e00;
+        border-color: #ffcc00;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Scroll to Top Button Demo</h1>
+    <p class="subtitle">A smooth scroll-to-top button that respects <code>prefers-reduced-motion</code></p>
+
+    <div class="section">
+      <h2>How it works</h2>
+      <p>Scroll down to see the button appear. Click it to smoothly scroll back to top. If you have <strong>Reduced Motion</strong> enabled in your OS settings, the animation will be disabled automatically.</p>
+
+      <div class="note">
+        <strong>Test reduced motion:</strong> Enable "Reduce motion" in your OS settings (macOS: System Settings → Accessibility → Display → Reduce motion; Windows: Settings → Accessibility → Visual effects → Turn off animation effects; Linux: varies by DE) and refresh this page. The scroll animation will be instant.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Implementation</h2>
+      <p>Three key parts:</p>
+      <ol>
+        <li><strong>Button</strong> — Fixed position, hidden until scroll threshold</li>
+        <li><strong>Visibility</strong> — Show after 100px scroll, hide at top</li>
+        <li><strong>Click handler</strong> — Checks <code>prefers-reduced-motion</code> before scrolling</li>
+      </ol>
+
+      <pre><code>const button = document.getElementById('scroll-to-top');
+const THRESHOLD = 100;
+
+window.addEventListener('scroll', () => {
+  button.hidden = window.scrollY <= 100;
+}, { passive: true });
+
+button.addEventListener('click', () => {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({
+    top: 0,
+    behavior: prefersReduced ? 'auto' : 'smooth'
+  });
+});</code></pre>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>Reduced Motion Handling</h2>
+      <p>The demo checks <code>prefers-reduced-motion</code> at click time, not on load:</p>
+      <pre><code>button.addEventListener('click', () => {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({
+    top: 0,
+    behavior: prefersReduced ? 'auto' : 'smooth'
+  });
+});</code></pre>
+      <p>This respects real-time changes to the preference during the session.</p>
+    </div>
+
+    <div class="section">
+      <h2>Testing Reduced Motion</h2>
+      <div class="card">
+        <h3>Current preference:</h3>
+        <code id="motion-status">Checking...</code>
+        <p id="motion-description"></p>
+      </div>
+      <p>Enable "Reduce motion" in your OS settings and refresh to see the behavior change.</    </div>
+
+    <div class="section">
+      <h2>Accessibility Features</h2>
+      <ul>
+        <li><strong>ARIA label</strong> — Screen reader friendly</li>
+        <li><strong>Focus visible</strong> — Clear focus ring for keyboard users</li>
+        <li><strong>Semantic HTML</strong> — Native <code>&lt;button&gt;</code> with <code>aria-label</code></li>
+        <li><strong>Reduced motion</strong> — Respects OS preference for both scroll and transitions</li>
+        <li><strong>Focus management</strong> — No focus trap needed for simple action</li>
+      </ul>
+    </div>
+  </div>
+
+  <button
+    id="scroll-to-top"
+    class="scroll-to-top"
+    aria-label="Scroll to top"
+    hidden
+  >
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <script>
+    // State
+    const button = document.getElementById('scroll-to-top');
+    const THRESHOLD = 100;
+    const motionStatus = document.getElementById('motion-status');
+    const motionDescription = document.getElementById('motion-description');
+
+    // Check reduced motion preference
+    function updateMotionStatus() {
+      const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const prefersReduced = mediaQuery.matches;
+
+      if (motionStatus) {
+        motionStatus.textContent = prefersReduced ? 'Reduced motion: ON' : 'Reduced motion: OFF';
+        motionStatus.style.color = prefersReduced ? '#d32f2f' : '#388e3c';
+      }
+
+      if (motionDescription) {
+        motionDescription.textContent = prefersReduced
+          ? 'Animations will be DISABLED (instant scroll)'
+          : 'Animations will be ENABLED (smooth scroll)';
+      }
+    }
+
+    // Initial check
+    updateMotionStatus();
+
+    // Listen for preference changes
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    mediaQuery.addEventListener('change', updateMotionStatus);
+
+    // Show/hide button based on scroll
+    const button = document.getElementById('scroll-to-top');
+    const THRESHOLD = 100;
+
+    function updateButtonVisibility() {
+      button.hidden = window.scrollY <= 100;
+    }
+
+    window.addEventListener('scroll', updateButtonVisibility, { passive: true });
+    updateButtonVisibility();
+
+    // Click handler with reduced motion support
+    button.addEventListener('click', () => {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReduced ? 'auto' : 'smooth'
+      });
+    });
+  </script>
+</body>
+</html>

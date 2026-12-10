@@ -759,6 +759,17 @@ export function fetchWeeklyProgressHistory(): WeeklyProgressPoint[] {
       { cwd },
     ).trim(),
   }));
+  // Squashed fork histories start at a seed commit dated after the baseline;
+  // when no commit exists before a requested date, the state as of that date
+  // is the seed (root) commit itself.
+  if (dateShas.some((d) => !d.sha)) {
+    const rootSha = gitExec(["rev-list", "--max-parents=0", originMainSha], {
+      cwd,
+    }).trim();
+    for (const entry of dateShas) {
+      if (!entry.sha) entry.sha = rootSha;
+    }
+  }
   const analyses = analyzeCommitsBatch(
     cwd,
     dateShas.map((d) => d.sha),

@@ -34,7 +34,7 @@ describe("prompts: content-hashed versions", () => {
     );
     assert.strictEqual(
       VERIFIER_PROMPT_VERSION,
-      "gemini-3.8-flash:phase2-v2-guide-e3c8dc91",
+      "gemini-3.8-flash:phase2-v2-guide-10507493",
     );
     assert.strictEqual(computeVerifierPromptVersion(), VERIFIER_PROMPT_VERSION);
 
@@ -51,7 +51,7 @@ describe("prompts: content-hashed versions", () => {
       JUDGE_VERSION,
       `${PROMPT_MODEL}:detective-v7-${judgeHash}`,
     );
-    assert.strictEqual(JUDGE_VERSION, "gemini-3.8-flash:detective-v7-6e9c8398");
+    assert.strictEqual(JUDGE_VERSION, "gemini-3.8-flash:detective-v7-a4acc96c");
     assert.strictEqual(computeJudgePromptVersion(), JUDGE_VERSION);
   });
 });

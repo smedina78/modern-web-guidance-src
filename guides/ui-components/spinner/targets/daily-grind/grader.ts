@@ -334,6 +334,37 @@ test.describe("spinner Target Grader", () => {
     expect(hasReducedMotionSlowdown).toBe(true);
   });
 
+  test("with prefers-reduced-motion: reduce, the spinner shows an arc in the spinner color, not only the track", () => {
+    const stylesheet = getCssStyleSheet(targetFiles);
+    const allRules = getAllRules(stylesheet.cssRules);
+    const reduceRules = allRules.filter(
+      (r): r is CSSMediaRule =>
+        r instanceof CSSMediaRule &&
+        /prefers-reduced-motion\s*:\s*reduce/i.test(r.conditionText),
+    );
+
+    // Inside the reduce block the arc must keep a visible span in the spinner
+    // color: pin --arc-start/--arc-end to fixed angles, override the
+    // conic-gradient directly, or drop the dash animation so the arc stays put.
+    const hasFixedArc = reduceRules.some((m) =>
+      getAllStyleDeclarations(m.cssRules).some((st) => {
+        const arcStart = st.getPropertyValue("--arc-start").trim();
+        const arcEnd = st.getPropertyValue("--arc-end").trim();
+        const background = `${st.getPropertyValue("background")} ${st.getPropertyValue("background-image")}`.trim();
+        const pinnedArcSpan = /\d+deg/.test(arcStart) || /\d+deg/.test(arcEnd);
+        const conicArcInColor =
+          /conic-gradient/i.test(background) &&
+          !/transparent/.test(background.split(",")[0]);
+        const dashDropped = /none/.test(
+          st.getPropertyValue("--progress-dash-animation").trim(),
+        );
+        return pinnedArcSpan || conicArcInColor || dashDropped;
+      }),
+    );
+
+    expect(hasFixedArc).toBe(true);
+  });
+
   test.describe("Browser tests", () => {
     test.beforeEach(async ({ page, TARGET_URL }) => {
       await page.goto(TARGET_URL);

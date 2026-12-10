@@ -838,6 +838,41 @@ test.describe("drag Target Grader", () => {
       }
     });
 
+    test("Uses a visually hidden live region to provide feedback for screen reader users", async ({
+      page,
+    }) => {
+      const found = await locatePanelAndHandle(page);
+      expect(found).toBe(true);
+
+      const liveRegions = await page.locator('[aria-live]').all();
+      expect(liveRegions.length).toBeGreaterThan(0);
+
+      for (const region of liveRegions) {
+        const style = await region.evaluate((el) => {
+          const cs = window.getComputedStyle(el);
+          return {
+            position: cs.position,
+            width: cs.width,
+            height: cs.height,
+            clip: cs.clip,
+            clipPath: cs.clipPath,
+            overflow: cs.overflow,
+            border: cs.border,
+            opacity: cs.opacity,
+            pointerEvents: cs.pointerEvents,
+            display: cs.display,
+            visibility: cs.visibility,
+          };
+        });
+        // Visually hidden pattern: position: absolute with width/height 1px or clipped
+        const isVisuallyHidden =
+          style.position === "absolute" &&
+          (parseFloat(style.width) <= 1 || parseFloat(style.height) <= 1 ||
+           style.clip?.includes("rect") || style.clipPath?.includes("inset"));
+        expect(isVisuallyHidden).toBe(true);
+      }
+    });
+
     test("A pointerdown event with a non-primary button does not start a drag", async ({
       page,
     }) => {

@@ -3,6 +3,9 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
+
+// Deterministic test output: disable ANSI color codes
+process.env.NO_COLOR = "1";
 import {
   ANALYZE_CLI_HELP,
   elideText,

@@ -1,0 +1,21 @@
+- The page contains a button with id "scroll-to-top" that has aria-label="Scroll to top"
+- The button is initially hidden (has the hidden attribute)
+- The button becomes visible (hidden attribute removed) when the user scrolls down more than 100px from the top
+- The button becomes hidden again when the user scrolls back to within 100px of the top
+- Clicking the button scrolls the page to the top (scrollY = 0)
+- When the user does NOT have "prefers-reduced-motion" enabled, clicking the button triggers a smooth scroll animation (behavior: "smooth")
+- When the user HAS "prefers-reduced-motion" enabled, clicking the button scrolls instantly without animation (behavior: "auto")
+- The button's own CSS transitions are disabled when the user has "prefers-reduced-motion" enabled (via @media prefers-reduced-motion)
+- The page's scroll-behavior is "smooth" by default and becomes "auto" when the user has prefers-reduced-motion enabled
+- The button has an accessible name via aria-label="Scroll to top"
+- The button has a visible focus ring when focused via keyboard (focus-visible)
+- The button uses a semantic <button> element with aria-label
+- The button is positioned fixed at bottom-right with sufficient z-index
+- The button meets minimum 44x44px touch target size
+- The button has sufficient color contrast (WCAG AA 4.5:1) between background and icon
+- The SVG icon is marked as decorative with aria-hidden="true"
+- The HTML document declares color-scheme support for light and dark modes
+- The scroll listener uses passive: true for performance
+- The reduced motion preference is checked at click time (not just on load), respecting real-time changes
+- The button's own CSS transitions are disabled when prefers-reduced-motion is active via @media query
+- The scroll-behavior CSS property on html respects prefers-reduced-motion

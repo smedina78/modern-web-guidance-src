@@ -228,4 +228,77 @@ test.describe("swipe-to-reveal Target Grader", () => {
         hasScrollIntoViewInlineStart,
     ).toBe(true);
   });
+
+  test("Activating the associated trigger button performs the same action as the swipe it stands in for", () => {
+    const docs = getHtmlDocuments(targetFiles);
+    const project: Project = getJsProject(targetFiles);
+
+    // Check for trigger button with aria-expanded and click handler that toggles scroll position
+    const hasTriggerButton = docs.some(({ document }) => {
+      const triggers = document.querySelectorAll('button[aria-expanded]');
+      return Array.from(triggers).some((btn) => {
+        const btnText = btn.textContent?.trim() || "";
+        const ariaExpanded = btn.getAttribute("aria-expanded");
+        const contentId = btn.getAttribute("aria-controls");
+        // Has content text in accessible name (aria-label, aria-labelledby, or button text includes content text)
+        const hasContentInName =
+          btnText.length > 0 ||
+          Boolean(btn.getAttribute("aria-label")) ||
+          Boolean(btn.getAttribute("aria-labelledby"));
+        // Trigger should control a panel element
+        const controlsPanel = contentId && document.getElementById(contentId);
+        return hasContentInName && controlsPanel && ariaExpanded !== null;
+      });
+    });
+    expect(hasTriggerButton).toBe(true);
+
+    // Verify the trigger button has a click handler that scrolls the container
+    const hasTriggerClickHandler = project
+      .getSourceFiles()
+      .flatMap((sf) => sf.getDescendantsOfKind(SyntaxKind.CallExpression))
+      .some((call) => {
+        const expr = call.getExpression();
+        if (
+          expr.getKind() === SyntaxKind.PropertyAccessExpression &&
+          expr.asKindOrThrow(SyntaxKind.PropertyAccessExpression).getName() ===
+            "addEventListener"
+        ) {
+          const firstArg = call.getArguments()[0];
+          const secondArg = call.getArguments()[1];
+          const isClick = firstArg && /^['"`]click['"`]$/.test(firstArg.getText());
+          if (!isClick || !secondArg) return false;
+          // Handler should call scrollTo or scrollBy or set scrollLeft
+          const handlerText = secondArg.getText();
+          return (
+            handlerText.includes("scrollTo") ||
+            handlerText.includes("scrollBy") ||
+            handlerText.includes("scrollLeft")
+          );
+        }
+        return false;
+      });
+    expect(hasTriggerClickHandler).toBe(true);
+  });
+
+  test("Each trigger button has an accessible name that includes the associated content's text", () => {
+    const docs = getHtmlDocuments(targetFiles);
+
+    const triggerButtonsHaveContentNames = docs.every(({ document }) => {
+      const triggers = document.querySelectorAll('button[aria-expanded]');
+      return Array.from(triggers).every((btn) => {
+        const btnText = btn.textContent?.trim() || "";
+        const ariaLabel = btn.getAttribute("aria-label") || "";
+        const ariaLabelledby = btn.getAttribute("aria-labelledby") || "";
+        // The accessible name should not be empty and should reference content
+        const accessibleName =
+          btnText ||
+          ariaLabel ||
+          (ariaLabelledby
+            ? document.getElementById(ariaLabelledby)?.textContent?.trim() || ""
+            : "");
+        return accessibleName.length > 0;
+      });
+    });
+    expect(triggerButtonsHaveContentNames).toBe(true);
+  });
 });
