@@ -67,7 +67,7 @@ test("gd entry point imports harness/config.ts", () => {
   const source = fs.readFileSync(path.join(ROOT_DIR, "bin/gd.ts"), "utf8");
   assert.match(
     source,
-    /import\s+.*\bfrom\s+'\.\.\/src\/harness\/config\.ts'/,
+    /import\s+.*\bfrom\s+['"]\.\.\/src\/harness\/config\.ts['"]/,
     "bin/gd.ts must import harness/config.ts so its telemetry opt-out side " +
       "effect runs before any eval work begins.",
   );

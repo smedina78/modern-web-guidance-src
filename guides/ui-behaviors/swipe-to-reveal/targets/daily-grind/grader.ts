@@ -235,7 +235,9 @@ test.describe("swipe-to-reveal Target Grader", () => {
 
     // Check for trigger button with aria-expanded and click handler that toggles scroll position
     const hasTriggerButton = docs.some(({ document }) => {
-      const triggers = document.querySelectorAll("button[aria-expanded]");
+      const triggers = document.querySelectorAll(
+        "button[aria-expanded]",
+      ) as NodeListOf<HTMLButtonElement>;
       return Array.from(triggers).some((btn) => {
         const btnText = btn.textContent?.trim() || "";
         const ariaExpanded = btn.getAttribute("aria-expanded");
@@ -285,7 +287,9 @@ test.describe("swipe-to-reveal Target Grader", () => {
     const docs = getHtmlDocuments(targetFiles);
 
     const triggerButtonsHaveContentNames = docs.every(({ document }) => {
-      const triggers = document.querySelectorAll("button[aria-expanded]");
+      const triggers = document.querySelectorAll(
+        "button[aria-expanded]",
+      ) as NodeListOf<HTMLButtonElement>;
       return Array.from(triggers).every((btn) => {
         const btnText = btn.textContent?.trim() || "";
         const ariaLabel = btn.getAttribute("aria-label") || "";

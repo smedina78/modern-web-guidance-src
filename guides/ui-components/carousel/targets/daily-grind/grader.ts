@@ -763,8 +763,12 @@ test.describe("Daily Grind Carousel Grader", () => {
       // so this test verifies the invariant that controls remain enabled.
       const prev = await prevOf(page);
       const next = await nextOf(page);
-      const prevDisabled = await prev.evaluate((el) => el.disabled);
-      const nextDisabled = await next.evaluate((el) => el.disabled);
+      const prevDisabled = await prev.evaluate(
+        (el) => (el as HTMLButtonElement).disabled,
+      );
+      const nextDisabled = await next.evaluate(
+        (el) => (el as HTMLButtonElement).disabled,
+      );
       // Controls should never be disabled (carousel loops)
       expect(prevDisabled).toBe(false);
       expect(nextDisabled).toBe(false);

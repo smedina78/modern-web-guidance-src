@@ -120,21 +120,39 @@ describe("parseEvalReportFromPrBody", () => {
 describe("fetchWeeklyProgressHistory & baseline", () => {
   it("computes baseline complete feature guides on origin/main as of 2026-07-22 including discipline guides", () => {
     const weeklyPoints = fetchWeeklyProgressHistory();
-    assert.ok(weeklyPoints.length >= 1);
-    const baselineComplete = weeklyPoints[0].complete;
-    // Historical expectation (129) holds for upstream history. If the fork
-    // history was squashed after 2026-07-22, the seed commit contains all
-    // guides; we can't verify the exact historical count without upstream refs.
-    // Accept either the historical value or the current total (squashed state).
-    assert.ok(
-      baselineComplete === EXPECTED_BASELINE_COMPLETE ||
-        baselineComplete === weeklyPoints[weeklyPoints.length - 1].complete,
-      `Baseline complete count ${baselineComplete} differs from both ` +
-        `historical ${EXPECTED_BASELINE_COMPLETE} and current total`,
-    );
+    assert.ok(weeklyPoints.length >= 2);
+
+    // Oldest first: the first point is the 2026-07-22 baseline, the last today.
+    const baseline = weeklyPoints[0];
+    const today = weeklyPoints[weeklyPoints.length - 1];
+    assert.equal(baseline.date, "2026-07-22");
+    for (let i = 1; i < weeklyPoints.length; i++) {
+      assert.ok(
+        weeklyPoints[i].date > weeklyPoints[i - 1].date,
+        `Dates must strictly increase: ${weeklyPoints[i - 1].date} → ${weeklyPoints[i].date}`,
+      );
+    }
+
+    // The exact historical count (129) is only verifiable against upstream
+    // refs. origin is a squashed/pruned fork, so the baseline is the seed
+    // commit's count: assert the invariants a correct computation satisfies.
+    for (const point of weeklyPoints) {
+      assert.ok(
+        Number.isInteger(point.complete) && point.complete >= 0,
+        `Invalid complete count ${point.complete} at ${point.date}`,
+      );
+      assert.ok(
+        point.contentLanded >= point.complete,
+        `contentLanded ${point.contentLanded} < complete ${point.complete} at ${point.date}`,
+      );
+      assert.equal(point.label, formatShortDate(point.date));
+    }
+
+    // The chart scale must accommodate the baseline and the current count.
     assert.equal(PIPELINE_SCALE_MAX, 200);
-    // Scale difference depends on whether history is squashed; just check it's valid
-    assert.ok(PIPELINE_SCALE_MAX - baselineComplete >= 0);
+    for (const value of [baseline.complete, today.complete]) {
+      assert.ok(computeScaleMax(value) >= value);
+    }
   });
 });
 
