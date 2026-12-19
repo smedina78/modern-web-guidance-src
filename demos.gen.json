@@ -573,10 +573,6 @@
         {
           "id": "demo",
           "path": "guides/forms/forms/demo.html"
-        },
-        {
-          "id": "negative-demo",
-          "path": "guides/forms/forms/negative-demo.html"
         }
       ]
     },
@@ -596,6 +592,28 @@
         {
           "id": "negative-demo",
           "path": "guides/forms/ime-safe-enter-submit/negative-demo.html"
+        }
+      ]
+    },
+    {
+      "id": "rating",
+      "category": "forms",
+      "title": "Star rating",
+      "description": "Build a rating component that allows users to provide feedback on a scale (e.g., 1 to 5 stars), with support for half ratings.",
+      "features": [
+        "meter",
+        "input-range",
+        "attr",
+        "masks",
+        "nesting",
+        "light-dark",
+        "round-mod-rem",
+        "dir-pseudo"
+      ],
+      "demos": [
+        {
+          "id": "demo",
+          "path": "guides/forms/rating/demo.html"
         }
       ]
     },
@@ -3483,15 +3501,15 @@
     {
       "id": "element-shape",
       "category": "visual-design",
-      "title": "Shape elements with CSS",
-      "description": "Use CSS to shape elements with border radius, corner geometry, and custom outlines, or to clip and mask content.",
+      "title": "Non-rectangular element shapes",
+      "description": "Give elements non-rectangular shapes such as triangles, circles, ellipses, polygons, and more, in a way that follows borders, shadows, and hit-testing.",
       "features": [
         "border-shape",
         "corner-shape",
         "border-radius",
         "shapes-polygon-round",
-        "clip-path",
-        "shape-function"
+        "shape-function",
+        "random-function"
       ],
       "demos": [
         {
@@ -3853,6 +3871,7 @@
     "manifest",
     "masks",
     "meta-text-scale",
+    "meter",
     "modal",
     "move-before",
     "mutationobserver",
@@ -3882,6 +3901,7 @@
     "prefers-reduced-motion",
     "progress",
     "progress-function",
+    "random-function",
     "reading-flow",
     "referrer-policy",
     "registered-custom-properties",
@@ -3889,6 +3909,7 @@
     "resize",
     "resize-observer",
     "revert-rule",
+    "round-mod-rem",
     "sanitizer",
     "scheduler",
     "scroll-axis-lock",
